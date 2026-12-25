@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "video-overlay"
+version = "0.4.0"
+description = "One B-roll overlay + one watermark on a video, via FFmpeg, plus a deterministic thumbnail picker. No timeline, no editor."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["Pillow>=10"]
+
+[project.optional-dependencies]
+thumbnail = ["opencv-python-headless>=4.8", "numpy>=1.26"]
+
+[project.scripts]
+broll-overlay = "video_overlay.cli:main"
+thumbnail-picker = "video_overlay.thumbnail_cli:main"
+normalize-broll = "video_overlay.normalize_cli:main"
+video-qc = "video_overlay.qc_cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
